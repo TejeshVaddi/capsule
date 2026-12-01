@@ -278,11 +278,23 @@ export const WORD_LISTS = [
 /* Light interference between learning and recall. The point is to occupy
    the mind briefly, not to be difficult or to be scored. */
 export const INTERFERENCE_TASKS = [
-  { instruction: "Count backwards from 20 to 1, out loud if you like.", seconds: 25 },
-  { instruction: "Name the months of the year, starting with January.", seconds: 25 },
-  { instruction: "Say the days of the week backwards, starting with Sunday.", seconds: 25 },
-  { instruction: "Count up in fives, from 5 as far as you can go.", seconds: 25 },
-  { instruction: "Name the seasons, then say which one we are in now.", seconds: 25 },
+  // `hardness` 1 is something anybody can do while their mind is elsewhere,
+  // which is all this step actually needs: a filled pause, so that what
+  // comes next is remembering rather than repeating.
+  //
+  // What used to be here were counting-backwards and days-of-the-week-
+  // backwards tasks, taken from the shape of a clinical screening battery.
+  // Those are built to be effortful, because catching a deficit is the
+  // point of them. That is not the point of this, and a care home told us
+  // plainly that they were too hard. See difficulty.js.
+  { instruction: "Look around you and name three things you can see.", seconds: 25, hardness: 1 },
+  { instruction: "Tell us what the weather is doing outside today.", seconds: 25, hardness: 1 },
+  { instruction: "Say what you had for breakfast this morning.", seconds: 25, hardness: 1 },
+  { instruction: "Name the seasons, then say which one we are in now.", seconds: 25, hardness: 1 },
+  { instruction: "Name the months of the year, starting with January.", seconds: 25, hardness: 2 },
+  { instruction: "Count up in tens, from 10 as far as you like.", seconds: 25, hardness: 2 },
+  { instruction: "Name as many colours as you can think of.", seconds: 25, hardness: 2 },
+  { instruction: "Count backwards from 20 to 1, out loud if you like.", seconds: 25, hardness: 3 },
 ];
 
 /* ---------------------------------------------------------------
@@ -475,23 +487,26 @@ export const PHOTO_PROMPTS = [
    steps out loud is the work: "bread, baker, flour, field, farmer".
    ---------------------------------------------------------------- */
 
+// `hardness` is how far apart the two ends are. Rain to umbrella is one
+// step and everybody can see it; river to electricity needs three or four
+// and a certain turn of mind. Only the short ones are offered at first.
 export const BRIDGE_PAIRS = [
-  { from: "bread", to: "farmer" },
-  { from: "kettle", to: "cow" },
-  { from: "shoe", to: "sheep" },
-  { from: "letter", to: "tree" },
-  { from: "sand", to: "window" },
-  { from: "cat", to: "piano" },
-  { from: "rain", to: "umbrella" },
-  { from: "apple", to: "cake" },
-  { from: "wool", to: "jumper" },
-  { from: "river", to: "electricity" },
-  { from: "bee", to: "toast" },
-  { from: "coal", to: "train" },
-  { from: "seed", to: "salad" },
-  { from: "clock", to: "church" },
-  { from: "wave", to: "salt" },
-  { from: "candle", to: "birthday" },
+  { from: "rain", to: "umbrella", hardness: 1 },
+  { from: "apple", to: "cake", hardness: 1 },
+  { from: "wool", to: "jumper", hardness: 1 },
+  { from: "bread", to: "farmer", hardness: 2 },
+  { from: "kettle", to: "cow", hardness: 2 },
+  { from: "shoe", to: "sheep", hardness: 2 },
+  { from: "letter", to: "tree", hardness: 2 },
+  { from: "sand", to: "window", hardness: 3 },
+  { from: "cat", to: "piano", hardness: 3 },
+  { from: "river", to: "electricity", hardness: 3 },
+  { from: "candle", to: "birthday", hardness: 1 },
+  { from: "seed", to: "salad", hardness: 1 },
+  { from: "wave", to: "salt", hardness: 2 },
+  { from: "coal", to: "train", hardness: 2 },
+  { from: "clock", to: "church", hardness: 2 },
+  { from: "bee", to: "toast", hardness: 3 },
 ];
 
 /* ---------------------------------------------------------------

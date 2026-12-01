@@ -1,16 +1,16 @@
-import { cloudConfigured } from "../config.js?v=32a5c25292";
-import { currentUser, sendSignInCode, verifySignInCode, signOut, getReminderPref, setReminderPref } from "../cloud.js?v=32a5c25292";
-import { refreshDataMode, localEntryCount, db } from "../data.js?v=32a5c25292";
-import { toast, escapeHtml, el, guideHtml, noteAbove, clearNoteAbove } from "../ui.js?v=32a5c25292";
-import { icon } from "../icons.js?v=32a5c25292";
-import { deleteCloudAccount, wipeLocalData, STEPS } from "../deletion.js?v=32a5c25292";
-import { startWalkthrough } from "../walkthrough.js?v=32a5c25292";
-import { getRhythmSetting, setRhythmSetting, rhythmFrom } from "../rhythm.js?v=32a5c25292";
-import { openPrivacyPolicy, POLICY_VERSION } from "../privacy.js?v=32a5c25292";
-import { openTerms, TERMS_VERSION } from "../terms.js?v=32a5c25292";
-import { getAccountType, setAccountType, isCentre, activeProfileId, getProfile, ageFrom, dateOfBirth } from "../profiles.js?v=32a5c25292";
-import { db as localDb } from "../db.js?v=32a5c25292";
-import { photoUrl } from "../ui.js?v=32a5c25292";
+import { cloudConfigured } from "../config.js?v=baa848fcda";
+import { currentUser, sendSignInCode, verifySignInCode, signOut, getReminderPref, setReminderPref } from "../cloud.js?v=baa848fcda";
+import { refreshDataMode, localEntryCount, db } from "../data.js?v=baa848fcda";
+import { toast, escapeHtml, el, guideHtml, noteAbove, clearNoteAbove } from "../ui.js?v=baa848fcda";
+import { icon } from "../icons.js?v=baa848fcda";
+import { deleteCloudAccount, wipeLocalData, STEPS } from "../deletion.js?v=baa848fcda";
+import { startWalkthrough } from "../walkthrough.js?v=baa848fcda";
+import { getRhythmSetting, setRhythmSetting, rhythmFrom } from "../rhythm.js?v=baa848fcda";
+import { openPrivacyPolicy, POLICY_VERSION } from "../privacy.js?v=baa848fcda";
+import { openTerms, TERMS_VERSION } from "../terms.js?v=baa848fcda";
+import { getAccountType, setAccountType, isCentre, activeProfileId, getProfile, ageFrom, dateOfBirth } from "../profiles.js?v=baa848fcda";
+import { db as localDb } from "../db.js?v=baa848fcda";
+import { photoUrl } from "../ui.js?v=baa848fcda";
 
 export async function renderAccountView(root, { navigate }) {
   root.innerHTML = "";

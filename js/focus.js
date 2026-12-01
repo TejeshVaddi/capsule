@@ -20,12 +20,12 @@
 // become too easy comes up less, and a kind not tried for a while gets a
 // turn. With no history yet, every kind gets an equal turn.
 
-import { windowSamples } from "./analysis.js?v=32a5c25292";
-import { topicsPer100Words } from "./summary.js?v=32a5c25292";
-import { comparableRecalls } from "./recall.js?v=32a5c25292";
-import { dateKey } from "./daily.js?v=32a5c25292";
-import { RHYTHMS } from "./rhythm.js?v=32a5c25292";
-import { DESCRIPTION_PROMPTS } from "./activities-content.js?v=32a5c25292";
+import { windowSamples } from "./analysis.js?v=baa848fcda";
+import { topicsPer100Words } from "./summary.js?v=baa848fcda";
+import { comparableRecalls } from "./recall.js?v=baa848fcda";
+import { dateKey } from "./daily.js?v=baa848fcda";
+import { RHYTHMS } from "./rhythm.js?v=baa848fcda";
+import { DESCRIPTION_PROMPTS } from "./activities-content.js?v=baa848fcda";
 
 /**
  * The areas an activity can give more practice in, and how well each kind
@@ -127,7 +127,7 @@ export const SLOT_NAMES = {
   switching: "Two at a time",
   bridge: "Word bridges",
   chain: "Start to finish",
-  "word-recall": "Five-word memory game",
+  "word-recall": "Word memory game",
   procedural: "Step by step",
   scene: "Describe the scene",
   reminiscence: "Looking back",

@@ -1,14 +1,14 @@
-import { db } from "../data.js?v=32a5c25292";
-import { getDailyPlan, getStreak, completeToday, celebratedToday, markCelebrated } from "../daily.js?v=32a5c25292";
-import { currentRhythm } from "../rhythm.js?v=32a5c25292";
-import { shouldShowMonthly, markMonthlyShown } from "../monthly.js?v=32a5c25292";
-import { buildWeeklySummary, shouldShowWeekly, markWeeklyShown, startOfWeek } from "../weekly.js?v=32a5c25292";
-import { celebrateStreak } from "../celebrate.js?v=32a5c25292";
-import { isCentre, closeProfile, activeProfileId } from "../profiles.js?v=32a5c25292";
-import { buildFocus } from "../focus.js?v=32a5c25292";
-import { WORK_AREA } from "../meaning.js?v=32a5c25292";
-import { el, escapeHtml, photoUrl, guideHtml } from "../ui.js?v=32a5c25292";
-import { icon } from "../icons.js?v=32a5c25292";
+import { db } from "../data.js?v=baa848fcda";
+import { getDailyPlan, getStreak, completeToday, celebratedToday, markCelebrated } from "../daily.js?v=baa848fcda";
+import { currentRhythm } from "../rhythm.js?v=baa848fcda";
+import { shouldShowMonthly, markMonthlyShown } from "../monthly.js?v=baa848fcda";
+import { buildWeeklySummary, shouldShowWeekly, markWeeklyShown, startOfWeek } from "../weekly.js?v=baa848fcda";
+import { celebrateStreak } from "../celebrate.js?v=baa848fcda";
+import { isCentre, closeProfile, activeProfileId } from "../profiles.js?v=baa848fcda";
+import { buildFocus } from "../focus.js?v=baa848fcda";
+import { WORK_AREA } from "../meaning.js?v=baa848fcda";
+import { el, escapeHtml, photoUrl, guideHtml } from "../ui.js?v=baa848fcda";
+import { icon } from "../icons.js?v=baa848fcda";
 
 // Fewer than this and the picture grid is left out entirely.
 const MIN_WEEK_PHOTOS = 3;

@@ -9,16 +9,16 @@
 //  - A timed step ends on its own. It never also has a stop or skip button,
 //    so there is never a choice between waiting and pressing.
 
-import { db, newId } from "../data.js?v=32a5c25292";
-import { suggestActivities, logActivityCompletion } from "../activities.js?v=32a5c25292";
-import { analyzeText } from "../analysis.js?v=32a5c25292";
-import { SpeechInput, speechSupported } from "../speech.js?v=32a5c25292";
-import { INTERFERENCE_TASKS, MUSIC_PROMPTS, CHAIN_STEPS } from "../activities-content.js?v=32a5c25292";
-import { checkFluencyAnswer, FLUENCY_ONE, FLUENCY_EXAMPLE } from "../fluency-words.js?v=32a5c25292";
-import { toast, escapeHtml, el, createSpeechComposer, photoUrl, guideHtml, noteAbove, clearNoteAbove } from "../ui.js?v=32a5c25292";
-import { getDailyPlan } from "../daily.js?v=32a5c25292";
-import { nextStepBlock } from "../next-step.js?v=32a5c25292";
-import { icon, ICONS } from "../icons.js?v=32a5c25292";
+import { db, newId } from "../data.js?v=baa848fcda";
+import { suggestActivities, logActivityCompletion } from "../activities.js?v=baa848fcda";
+import { analyzeText } from "../analysis.js?v=baa848fcda";
+import { SpeechInput, speechSupported } from "../speech.js?v=baa848fcda";
+import { INTERFERENCE_TASKS, MUSIC_PROMPTS, CHAIN_STEPS } from "../activities-content.js?v=baa848fcda";
+import { checkFluencyAnswer, FLUENCY_ONE, FLUENCY_EXAMPLE } from "../fluency-words.js?v=baa848fcda";
+import { toast, escapeHtml, el, createSpeechComposer, photoUrl, guideHtml, noteAbove, clearNoteAbove } from "../ui.js?v=baa848fcda";
+import { getDailyPlan } from "../daily.js?v=baa848fcda";
+import { nextStepBlock } from "../next-step.js?v=baa848fcda";
+import { icon, ICONS } from "../icons.js?v=baa848fcda";
 
 export async function renderActivitiesView(root, { navigate } = {}) {
   root.innerHTML = "";
@@ -231,7 +231,10 @@ function attachMicToInput(container, input, { onText } = {}) {
 /* ---------- Naming game ---------- */
 
 function namingGame(stage, suggestion, ctx) {
-  const items = [...suggestion.data.items].sort(() => Math.random() - 0.5);
+  // Four clues rather than six to begin with. A short round finished is
+  // worth more than a long one abandoned part way through.
+  const perRound = suggestion.hard?.namingItems || 4;
+  const items = [...suggestion.data.items].sort(() => Math.random() - 0.5).slice(0, perRound);
   let index = 0;
   let gotten = 0;
   // Between an answer and the next clue, the buttons do nothing. A second tap
@@ -331,7 +334,14 @@ function namingGame(stage, suggestion, ctx) {
    belong to the category are counted; see fluency-words.js. */
 
 function fluencyGame(stage, suggestion, ctx) {
-  const DURATION = 60;
+  // A countdown on screen is pressure all by itself, and for somebody who
+  // is already worried about their memory it is the pressure that stops
+  // them. At the gentler settings there is no clock: they name what they
+  // can and say when they are done. The clock comes back for someone who
+  // is finding it easy, because then it is a game rather than a test.
+  const hard = suggestion.hard || {};
+  const timed = Boolean(hard.timed);
+  const DURATION = hard.seconds || 60;
   const category = suggestion.data.category.toLowerCase();
   const one = FLUENCY_ONE[category] || "one of them";
   let remaining = DURATION;
@@ -343,12 +353,14 @@ function fluencyGame(stage, suggestion, ctx) {
     <div class="glass-panel">
       <h3>${escapeHtml(suggestion.data.prompt)}</h3>
       <div data-slot="pre">
-        ${guideHtml(`You will have 1 minute to name as many ${category} as you can. Say them one at a time, in any order that comes to you. Do not worry about repeating yourself, because Capsule will tell you if you have already said one. Tap Begin when you are ready.`)}
+        ${guideHtml(timed
+          ? `You will have ${DURATION} seconds to name as many ${category} as you can. Say them one at a time, in any order that comes to you. Do not worry about repeating yourself, because Capsule will tell you if you have already said one. Tap Begin when you are ready.`
+          : `Name as many ${category} as you can. There is no clock and no hurry, so take as long as you like. Say them one at a time, in any order that comes to you, and do not worry about repeating yourself: Capsule will tell you if you have already said one. Tap Begin when you are ready.`)}
         <button class="btn btn-primary btn-large" data-slot="begin">Begin</button>
       </div>
       <div data-slot="live" hidden>
-        ${guideHtml(`Say or type one, then tap Add. Only words that really are ${category} are counted, so if one does not fit Capsule will say so and you can try again. If it thinks you meant something close, it will ask you first rather than guessing. Keep going until the time runs out. It stops by itself.`)}
-        <div class="fluency-timer" data-slot="timer" role="timer" aria-live="off">1:00</div>
+        ${guideHtml(`Say or type one, then tap Add. Only words that really are ${category} are counted, so if one does not fit Capsule will say so and you can try again. If it thinks you meant something close, it will ask you first rather than guessing. ${timed ? "Keep going until the time runs out. It stops by itself." : "Keep going for as long as you like, and tap I'm finished when you have had enough."}`)}
+        ${timed ? `<div class="fluency-timer" data-slot="timer" role="timer" aria-live="off">${Math.floor(DURATION / 60)}:${String(DURATION % 60).padStart(2, "0")}</div>` : ""}
         <div class="answer-row has-add">
           <input type="text" data-slot="entry" placeholder="Say or type one" autocomplete="off" />
           <button class="btn btn-primary add-btn" type="button" data-slot="add">Add</button>
@@ -357,6 +369,7 @@ function fluencyGame(stage, suggestion, ctx) {
         <button class="btn btn-secondary" type="button" data-slot="suggest" hidden></button>
         <p class="sub-label" data-slot="count">You have named 0 so far.</p>
         <div class="fluency-list" data-slot="said"></div>
+        ${timed ? "" : `<button class="btn btn-secondary btn-large space-above" type="button" data-slot="stop">I'm finished</button>`}
       </div>
       <div data-slot="result"></div>
     </div>
@@ -444,7 +457,7 @@ function fluencyGame(stage, suggestion, ctx) {
     const result = card.querySelector('[data-slot="result"]');
     const labels = [...said.values()];
     result.innerHTML = `
-      <h3 class="space-above-sm">Time is up</h3>
+      <h3 class="space-above-sm">${timed ? "Time is up" : "All done"}</h3>
       <p class="lead">You named ${said.size}.</p>
       ${labels.length ? `<p>${labels.map((w) => `<span class="pill">${escapeHtml(w)}</span>`).join(" ")}</p>` : ""}`;
     showNext(result, suggestion, ctx);
@@ -456,10 +469,13 @@ function fluencyGame(stage, suggestion, ctx) {
     });
   }
 
+  card.querySelector('[data-slot="stop"]')?.addEventListener("click", finish);
+
   card.querySelector('[data-slot="begin"]').addEventListener("click", () => {
     card.querySelector('[data-slot="pre"]').hidden = true;
     card.querySelector('[data-slot="live"]').hidden = false;
     entry.focus();
+    if (!timed) return; // with no clock, they say when they are done
     timer = setInterval(() => {
       // Left the page mid-game: stop quietly, and do not count it as done.
       if (!card.isConnected) { clearInterval(timer); if (speech) speech.stop(); return; }
@@ -531,11 +547,14 @@ function bridgeGame(stage, suggestion, ctx) {
 /* ---------- Two at a time ----------
    One from each of two categories, turn about. Category fluency shows how
    far someone travels inside one patch of meaning; crossing between two
-   patches and back is the other half of the same picture. The timer ends
-   it; there is no stop button. */
+   patches and back is the other half of the same picture. At the gentler
+   settings there is no timer and they say when they are done; see
+   difficulty.js for why the clock is the thing that gets removed first. */
 
 function switchingGame(stage, suggestion, ctx) {
-  const DURATION = 60;
+  const hard = suggestion.hard || {};
+  const timed = Boolean(hard.timed);
+  const DURATION = hard.seconds || 60;
   const { a, b } = suggestion.data;
   const names = { a: FLUENCY_ONE[a] || a, b: FLUENCY_ONE[b] || b };
   let remaining = DURATION;
@@ -550,12 +569,12 @@ function switchingGame(stage, suggestion, ctx) {
     <div class="glass-panel">
       <h3>Two at a time</h3>
       <div data-slot="pre">
-        ${guideHtml(`You will have 1 minute. Say ${names.a}, then ${names.b}, then ${names.a} again, turn and turn about. It goes one, then the other, then back again, for as long as you can keep it up. The swapping between the two is the whole point of it, so there is no need to rush. If you lose your place, the line on screen always says which one comes next. Tap Begin when you are ready.`)}
+        ${guideHtml(`${timed ? `You will have ${DURATION} seconds.` : "There is no clock, so take as long as you like."} Say ${names.a}, then ${names.b}, then ${names.a} again, turn and turn about. It goes one, then the other, then back again, for as long as you can keep it up. The swapping between the two is the whole point of it, so there is no need to rush. If you lose your place, the line on screen always says which one comes next. Tap Begin when you are ready.`)}
         <button class="btn btn-primary btn-large" data-slot="begin">Begin</button>
       </div>
       <div data-slot="live" hidden>
-        ${guideHtml("Say or type one, then tap Add. The line underneath always says which of the two comes next, so you never have to hold it in your head. If a word does not belong to either one, Capsule will say so and you can try another. Keep going until the time runs out. It stops by itself.")}
-        <div class="fluency-timer" data-slot="timer" role="timer" aria-live="off">1:00</div>
+        ${guideHtml(`Say or type one, then tap Add. The line underneath always says which of the two comes next, so you never have to hold it in your head. If a word does not belong to either one, Capsule will say so and you can try another. ${timed ? "Keep going until the time runs out. It stops by itself." : "Keep going for as long as you like, and tap I'm finished when you have had enough."}`)}
+        ${timed ? `<div class="fluency-timer" data-slot="timer" role="timer" aria-live="off">${Math.floor(DURATION / 60)}:${String(DURATION % 60).padStart(2, "0")}</div>` : ""}
         <p class="lead" data-slot="turn"></p>
         <div class="answer-row has-add">
           <input type="text" data-slot="entry" placeholder="Say or type one" autocomplete="off" />
@@ -564,6 +583,7 @@ function switchingGame(stage, suggestion, ctx) {
         <p class="feedback" data-slot="note" role="status" aria-live="polite"></p>
         <p class="sub-label" data-slot="count">You have named 0 so far.</p>
         <div class="fluency-list" data-slot="said"></div>
+        ${timed ? "" : `<button class="btn btn-secondary btn-large space-above" type="button" data-slot="stop">I'm finished</button>`}
       </div>
       <div data-slot="result"></div>
     </div>
@@ -633,7 +653,7 @@ function switchingGame(stage, suggestion, ctx) {
     const labels = [...said.values()].map((w) => w.label);
     const result = card.querySelector('[data-slot="result"]');
     result.innerHTML = `
-      <h3 class="space-above-sm">Time is up</h3>
+      <h3 class="space-above-sm">${timed ? "Time is up" : "All done"}</h3>
       <p class="lead">You named ${said.size}, crossing between the two ${switches} time${switches === 1 ? "" : "s"}.</p>
       ${labels.length ? `<p>${labels.map((w) => `<span class="pill">${escapeHtml(w)}</span>`).join(" ")}</p>` : ""}`;
     showNext(result, suggestion, ctx);
@@ -643,11 +663,14 @@ function switchingGame(stage, suggestion, ctx) {
     });
   }
 
+  card.querySelector('[data-slot="stop"]')?.addEventListener("click", finish);
+
   card.querySelector('[data-slot="begin"]').addEventListener("click", () => {
     card.querySelector('[data-slot="pre"]').hidden = true;
     card.querySelector('[data-slot="live"]').hidden = false;
     paintTurn();
     entry.focus();
+    if (!timed) return; // with no clock, they say when they are done
     timer = setInterval(() => {
       if (!card.isConnected) { clearInterval(timer); if (speech) speech.stop(); return; }
       remaining--;
@@ -715,9 +738,16 @@ function chainActivity(stage, suggestion, ctx) {
 /* ---------- Word recall, with a real delay ---------- */
 
 function wordRecallGame(stage, suggestion, ctx) {
-  const words = suggestion.data.words;
-  const distractors = suggestion.data.distractors || [];
-  const task = INTERFERENCE_TASKS[Math.floor(Math.random() * INTERFERENCE_TASKS.length)];
+  const hard = suggestion.hard || {};
+  // Three words is a real memory task and a kind one. Five is the clinical
+  // number, and it is where this ends up for somebody who finds three easy.
+  const count = Math.min(suggestion.data.words.length, hard.memoryWords || 3);
+  const words = suggestion.data.words.slice(0, count);
+  const distractors = (suggestion.data.distractors || []).slice(0, count);
+  const choices = INTERFERENCE_TASKS.filter((t) => (t.hardness || 1) <= (hard.interferenceMax || 1));
+  const pool = choices.length ? choices : INTERFERENCE_TASKS;
+  const task = pool[Math.floor(Math.random() * pool.length)];
+  const title = `${count}-word memory game`;
   let found = [];
   let missed = [];
 
@@ -727,8 +757,8 @@ function wordRecallGame(stage, suggestion, ctx) {
   /* Step 1: study the words */
   function study() {
     card.innerHTML = `
-      <h3>Five-word memory game</h3>
-      ${guideHtml("Read these 5 words and try to hold on to them. Say them out loud if that helps, or go over them a few times. There is no rush at all, so take as long as you like. In a moment Capsule will ask you about something else, and then it will ask you for these again. When you are ready, tap I've read them.", "Step 1 of 3")}
+      <h3>${escapeHtml(title)}</h3>
+      ${guideHtml(`Read these ${count} words and try to hold on to them. Say them out loud if that helps, or go over them a few times. There is no rush at all, so take as long as you like. In a moment Capsule will ask you about something else, and then it will ask you for these again. When you are ready, tap I've read them.`, "Step 1 of 3")}
       <div class="chip-row">
         ${words.map((w) => `<span class="pill pill-yellow word-chip">${escapeHtml(w)}</span>`).join("")}
       </div>
@@ -742,7 +772,7 @@ function wordRecallGame(stage, suggestion, ctx) {
   function interference() {
     let left = task.seconds;
     card.innerHTML = `
-      <h3>Five-word memory game</h3>
+      <h3>${escapeHtml(title)}</h3>
       ${guideHtml(`${task.instruction} The next step starts by itself.`, "Step 2 of 3")}
       <div class="fluency-timer" data-slot="count" role="timer">${left}</div>
     `;
@@ -758,7 +788,7 @@ function wordRecallGame(stage, suggestion, ctx) {
   /* Step 3: free recall */
   function recall() {
     card.innerHTML = `
-      <h3>Five-word memory game</h3>
+      <h3>${escapeHtml(title)}</h3>
       ${guideHtml("Say or type the words you remember. Any order is fine. Then tap See how I did.", "Step 3 of 3")}
       <div class="answer-row">
         <input type="text" data-slot="answer" placeholder="Say or type the words" autocomplete="off" />
@@ -784,7 +814,7 @@ function wordRecallGame(stage, suggestion, ctx) {
   function recognition() {
     const options = [...missed, ...distractors.slice(0, missed.length)].sort(() => Math.random() - 0.5);
     card.innerHTML = `
-      <h3>Five-word memory game</h3>
+      <h3>${escapeHtml(title)}</h3>
       ${guideHtml(`You remembered ${found.length}. Now tap any words below that you think were on the list. Then tap I'm done.`, "Last step")}
       <div class="recognition-grid" data-slot="options">
         ${options.map((w) => `<button class="btn btn-secondary recognition-option" data-word="${escapeHtml(w)}">${escapeHtml(w)}</button>`).join("")}
@@ -1083,7 +1113,7 @@ async function renderHistory(mount) {
     switching: "Two at a time",
     bridge: "Word bridges",
     chain: "Start to finish",
-    "word-recall": "Five-word memory game",
+    "word-recall": "Word memory game",
     description: "A question or description",
     "photo-story": "Photo story",
     music: "Music moments",

@@ -1,10 +1,10 @@
-import { db, newId } from "../data.js?v=32a5c25292";
-import { analyzeText } from "../analysis.js?v=32a5c25292";
-import { SpeechInput, speechSupported } from "../speech.js?v=32a5c25292";
-import { renderWordGraphSVG, wordGraphLegendHTML } from "../graph.js?v=32a5c25292";
-import { nextStepBlock } from "../next-step.js?v=32a5c25292";
-import { toast, escapeHtml, el, createSpeechComposer, photoUrl, guideHtml, noteAbove, clearNoteAbove } from "../ui.js?v=32a5c25292";
-import { icon } from "../icons.js?v=32a5c25292";
+import { db, newId } from "../data.js?v=baa848fcda";
+import { analyzeText } from "../analysis.js?v=baa848fcda";
+import { SpeechInput, speechSupported } from "../speech.js?v=baa848fcda";
+import { renderWordGraphSVG, wordGraphLegendHTML } from "../graph.js?v=baa848fcda";
+import { nextStepBlock } from "../next-step.js?v=baa848fcda";
+import { toast, escapeHtml, el, createSpeechComposer, photoUrl, guideHtml, noteAbove, clearNoteAbove } from "../ui.js?v=baa848fcda";
+import { icon } from "../icons.js?v=baa848fcda";
 
 export async function renderJournalView(root, { navigate }) {
   const today = new Date();

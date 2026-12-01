@@ -15,7 +15,7 @@
 // changes at midnight. Ordering is influenced by detectSignals(), which
 // compares recent entries to earlier ones.
 
-import { db, newId } from "./data.js?v=32a5c25292";
+import { db, newId } from "./data.js?v=baa848fcda";
 import {
   NAMING_SETS,
   FLUENCY_CATEGORIES,
@@ -28,12 +28,13 @@ import {
   SWITCH_PAIRS,
   CHAIN_PROMPTS,
   pickFresh,
-} from "./activities-content.js?v=32a5c25292";
-import { daySeed, dateKey, REQUIRED_META } from "./daily.js?v=32a5c25292";
-import { detectSignals, scoreForSignals } from "./signals.js?v=32a5c25292";
-import { buildFocus, weightFor, mainAreaOf, slotOf, FOCUS_AREAS, NOTABLE_NEED } from "./focus.js?v=32a5c25292";
-import { currentRhythm } from "./rhythm.js?v=32a5c25292";
-import { isDayEntry } from "./recall.js?v=32a5c25292";
+} from "./activities-content.js?v=baa848fcda";
+import { daySeed, dateKey, REQUIRED_META } from "./daily.js?v=baa848fcda";
+import { detectSignals, scoreForSignals } from "./signals.js?v=baa848fcda";
+import { buildFocus, weightFor, mainAreaOf, slotOf, FOCUS_AREAS, NOTABLE_NEED } from "./focus.js?v=baa848fcda";
+import { currentRhythm } from "./rhythm.js?v=baa848fcda";
+import { currentDifficulty } from "./difficulty.js?v=baa848fcda";
+import { isDayEntry } from "./recall.js?v=baa848fcda";
 
 // Nothing the person has done comes back within this many days. An activity
 // with nothing fresh left is not offered until something is.
@@ -98,6 +99,9 @@ export async function suggestActivities(latestMetrics, recentEntries) {
   // speech, word graphs, memory visits and game scores. See focus.js.
   const rhythm = await currentRhythm(recentEntries);
   const focus = buildFocus(recentEntries, activityLog, { rhythm });
+  // How hard today's set should be, from this person's own run of results.
+  // Everything with a dial on it reads from here. See difficulty.js.
+  const hard = await currentDifficulty(recentEntries, activityLog);
 
   /* --- Naming family --- */
 
@@ -111,6 +115,7 @@ export async function suggestActivities(latestMetrics, recentEntries) {
     why: "Read a clue. Say the word it describes.",
     contentKey: `naming:${namingSet.theme}`,
     data: namingSet,
+    hard,
     real: true,
   });
 
@@ -124,6 +129,7 @@ export async function suggestActivities(latestMetrics, recentEntries) {
     why: `Name as many ${fluency.category.toLowerCase()} as you can in 1 minute.`,
     contentKey: `fluency:${fluency.category}`,
     data: fluency,
+    hard,
     real: true,
   });
 
@@ -133,12 +139,13 @@ export async function suggestActivities(latestMetrics, recentEntries) {
   if (list) suggestions.push({
     id: "word-recall",
     kind: "word-recall",
-    title: "Five-word memory game",
+    title: `${Math.min(list.words.length, hard.memoryWords)}-word memory game`,
     tag: "Memory",
     tailored: false,
     why: "Read 5 words. A little later, say the ones you remember.",
     contentKey: `words:${list.words[0]}`,
     data: list,
+    hard,
     real: true,
   });
 
@@ -206,7 +213,10 @@ export async function suggestActivities(latestMetrics, recentEntries) {
 
   /* --- Word bridges: the way from one word to another --- */
 
-  const bridge = pickFresh(BRIDGE_PAIRS, seen, (b) => `bridge:${b.from}-${b.to}`, seed + 6);
+  // Only bridges whose two ends are close enough together for where this
+  // person is now; the far-apart ones wait until these are found easy.
+  const bridgeChoices = BRIDGE_PAIRS.filter((b) => (b.hardness || 1) <= hard.bridgeMax);
+  const bridge = pickFresh(bridgeChoices, seen, (b) => `bridge:${b.from}-${b.to}`, seed + 6);
   if (bridge) suggestions.push({
     id: "bridge",
     kind: "bridge",
@@ -216,6 +226,7 @@ export async function suggestActivities(latestMetrics, recentEntries) {
     why: `Get from ${bridge.from} to ${bridge.to}, a step at a time.`,
     contentKey: `bridge:${bridge.from}-${bridge.to}`,
     data: bridge,
+    hard,
     real: true,
   });
 
@@ -231,6 +242,7 @@ export async function suggestActivities(latestMetrics, recentEntries) {
     why: `Name ${pair.a} and ${pair.b}, turn about, for 1 minute.`,
     contentKey: `switch:${pair.a}|${pair.b}`,
     data: pair,
+    hard,
     real: true,
   });
 

@@ -10,9 +10,9 @@
 // phone browsers, which is why the old button seemed to do nothing on an
 // iPhone.
 
-import { db } from "./data.js?v=32a5c25292";
-import { escapeHtml } from "./ui.js?v=32a5c25292";
-import { formatFriendlyDate } from "./recall.js?v=32a5c25292";
+import { db } from "./data.js?v=baa848fcda";
+import { escapeHtml } from "./ui.js?v=baa848fcda";
+import { formatFriendlyDate } from "./recall.js?v=baa848fcda";
 
 const ACTIVITY_NAMES = {
   naming: "Naming game",
@@ -20,7 +20,7 @@ const ACTIVITY_NAMES = {
   switching: "Two at a time",
   bridge: "Word bridges",
   chain: "Start to finish",
-  "word-recall": "Five-word memory game",
+  "word-recall": "Word memory game",
   description: "A question or description",
   "photo-story": "Photo story",
   music: "Music moments",

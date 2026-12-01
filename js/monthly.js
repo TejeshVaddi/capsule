@@ -12,11 +12,11 @@
 // Trends page still shows every measure in both directions, whatever the
 // note says, so nothing is hidden from anyone who looks.
 
-import { db } from "./data.js?v=32a5c25292";
-import { windowSamples } from "./analysis.js?v=32a5c25292";
-import { comparableRecalls } from "./recall.js?v=32a5c25292";
-import { dateKey } from "./daily.js?v=32a5c25292";
-import { explain } from "./meaning.js?v=32a5c25292";
+import { db } from "./data.js?v=baa848fcda";
+import { windowSamples } from "./analysis.js?v=baa848fcda";
+import { comparableRecalls } from "./recall.js?v=baa848fcda";
+import { dateKey } from "./daily.js?v=baa848fcda";
+import { explain } from "./meaning.js?v=baa848fcda";
 
 export const MONTHLY_META = "monthlyShownFor";
 
