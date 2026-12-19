@@ -1,9 +1,9 @@
-import { db, isCloudMode } from "../data.js?v=baa848fcda";
-import { icon } from "../icons.js?v=baa848fcda";
-import { renderWordGraphSVG, wordGraphLegendHTML } from "../graph.js?v=baa848fcda";
-import { formatFriendlyDate } from "../recall.js?v=baa848fcda";
-import { escapeHtml, el, photoUrl, guideHtml } from "../ui.js?v=baa848fcda";
-import { buildExport } from "../export.js?v=baa848fcda";
+import { db, isCloudMode } from "../data.js?v=0298610a2a";
+import { icon } from "../icons.js?v=0298610a2a";
+import { renderWordGraphSVG, wordGraphLegendHTML } from "../graph.js?v=0298610a2a";
+import { formatFriendlyDate } from "../recall.js?v=0298610a2a";
+import { escapeHtml, el, photoUrl, guideHtml } from "../ui.js?v=0298610a2a";
+import { buildExport } from "../export.js?v=0298610a2a";
 
 export async function renderHistoryView(root) {
   root.innerHTML = "";

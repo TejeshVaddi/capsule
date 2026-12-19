@@ -10,9 +10,9 @@
 // phone browsers, which is why the old button seemed to do nothing on an
 // iPhone.
 
-import { db } from "./data.js?v=baa848fcda";
-import { escapeHtml } from "./ui.js?v=baa848fcda";
-import { formatFriendlyDate } from "./recall.js?v=baa848fcda";
+import { db } from "./data.js?v=0298610a2a";
+import { escapeHtml } from "./ui.js?v=0298610a2a";
+import { formatFriendlyDate } from "./recall.js?v=0298610a2a";
 
 const ACTIVITY_NAMES = {
   naming: "Naming game",

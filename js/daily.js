@@ -15,9 +15,9 @@
 // days for a weekly user would show a broken streak forever, which is the
 // opposite of what a streak is for. See rhythm.js.
 
-import { db } from "./data.js?v=baa848fcda";
-import { currentRhythm, periodKey, periodsBetween } from "./rhythm.js?v=baa848fcda";
-import { isDayEntry } from "./recall.js?v=baa848fcda";
+import { db } from "./data.js?v=0298610a2a";
+import { currentRhythm, periodKey, periodsBetween } from "./rhythm.js?v=0298610a2a";
+import { isDayEntry } from "./recall.js?v=0298610a2a";
 
 export const GRACE_PER_WEEK = 1;
 
@@ -92,7 +92,7 @@ export async function getDailyPlan(profileId) {
     {
       key: "activities",
       title: `Do today's ${ACTIVITY_TARGET} activities`,
-      detail: "Two short games or questions. They change each time.",
+      detail: "Short games and questions. They change each time.",
       view: "activities",
       done: requiredKeys.length > 0 && requiredDone >= requiredKeys.length,
       progress: requiredDone ? `${requiredDone} of ${ACTIVITY_TARGET} done` : null,

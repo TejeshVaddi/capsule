@@ -25,7 +25,7 @@
 // not graded, and being at the gentlest setting is not a finding about
 // anybody.
 
-import { db } from "./data.js?v=baa848fcda";
+import { db } from "./data.js?v=0298610a2a";
 
 export const DIFFICULTY_META = "difficulty";
 

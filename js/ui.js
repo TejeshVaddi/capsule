@@ -1,4 +1,4 @@
-import { ICONS } from "./icons.js?v=baa848fcda";
+import { ICONS } from "./icons.js?v=0298610a2a";
 
 export function toast(message, ms = 3200) {
   const root = document.getElementById("toast-root");

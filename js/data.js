@@ -20,10 +20,10 @@
 // account this is) always stays local and shared. Meta about a person (the
 // streak, today's chosen activities) is namespaced per resident.
 
-import { db as localDb, newId } from "./db.js?v=baa848fcda";
-import { cloudDb, getSession } from "./cloud.js?v=baa848fcda";
-import { cloudConfigured } from "./config.js?v=baa848fcda";
-import { activeProfileId, scopedMetaKey, PERSON_META } from "./profiles.js?v=baa848fcda";
+import { db as localDb, newId } from "./db.js?v=0298610a2a";
+import { cloudDb, getSession } from "./cloud.js?v=0298610a2a";
+import { cloudConfigured } from "./config.js?v=0298610a2a";
+import { activeProfileId, scopedMetaKey, PERSON_META } from "./profiles.js?v=0298610a2a";
 
 export { newId };
 
@@ -90,8 +90,20 @@ export const db = {
    */
   setMeta: async (key, value, profileId) => {
     const scope = scopeOf(profileId);
-    if (signedIn && PERSON_META.has(key)) return cloudDb.setProfileState(scope, key, value);
-    return localDb.setMeta(scopedMetaKey(key, scope), value);
+    // The device always keeps its own copy, signed in or not. The read
+    // below falls back to it, so this is what makes a thing stay remembered
+    // when the cloud cannot be reached, is slow, or has not been set up
+    // yet. Writing only to the cloud meant that on a signed-in account
+    // nothing was ever written anywhere the next launch could find it, so
+    // the welcome and the tutorial came back every single time.
+    await localDb.setMeta(scopedMetaKey(key, scope), value);
+    if (signedIn && PERSON_META.has(key)) {
+      // Best effort. The device has it, so a failure here loses nothing
+      // except the chance to carry it to another device.
+      await cloudDb
+        .setProfileState(scope, key, value)
+        .catch((err) => console.error(`Could not save "${key}" to the cloud:`, err));
+    }
   },
   getMeta: async (key, profileId) => {
     const scope = scopeOf(profileId);

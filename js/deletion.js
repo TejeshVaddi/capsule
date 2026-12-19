@@ -9,8 +9,8 @@
 // Every step reports its own status so the UI can tell the truth about
 // what actually happened rather than showing a blanket "done".
 
-import { getClient, currentUser, signOut } from "./cloud.js?v=baa848fcda";
-import { db as localDb, closeDb } from "./db.js?v=baa848fcda";
+import { getClient, currentUser, signOut } from "./cloud.js?v=0298610a2a";
+import { db as localDb, closeDb } from "./db.js?v=0298610a2a";
 
 export const STEPS = [
   { key: "photos", label: "Removing photos" },

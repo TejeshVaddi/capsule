@@ -7,8 +7,8 @@
 //
 // Recomputing is lossless here because every entry keeps its original text.
 
-import { db } from "./data.js?v=baa848fcda";
-import { analyzeText, compareRecallToOriginal, METRICS_VERSION } from "./analysis.js?v=baa848fcda";
+import { db } from "./data.js?v=0298610a2a";
+import { analyzeText, compareRecallToOriginal, METRICS_VERSION } from "./analysis.js?v=0298610a2a";
 
 export async function migrateMetrics(onProgress = () => {}) {
   let entries;

@@ -2,7 +2,11 @@
 // can route to either implementation. All rows are protected server-side
 // by row-level security (each user reads/writes only their own data).
 
-import { SUPABASE_URL, SUPABASE_ANON_KEY, cloudConfigured } from "./config.js?v=baa848fcda";
+import { SUPABASE_URL, SUPABASE_ANON_KEY, cloudConfigured } from "./config.js?v=0298610a2a";
+
+// "The account holder themselves", for the two tables where profile_id is
+// part of the primary key and so can never be NULL. See getProfileState.
+const NO_RESIDENT = "00000000-0000-0000-0000-000000000000";
 
 let client = null;
 
@@ -271,11 +275,22 @@ export const cloudDb = {
     if (error) throw error;
   },
 
-  /** Per-person state: the streak and the rest. Null profile is the owner. */
+  /**
+   * Per-person state: the streak and the rest.
+   *
+   * profile_id is part of the key of both profile_state and
+   * daily_completion, and a key cannot hold a NULL, so a personal account
+   * with no resident is written under this fixed id rather than nothing.
+   * See the comment above profile_state in supabase-schema.sql.
+   */
   async getProfileState(profileId, key) {
     const c = getClient();
-    const q = c.from("profile_state").select("value").eq("key", key);
-    const { data, error } = await (profileId ? q.eq("profile_id", profileId) : q.is("profile_id", null)).maybeSingle();
+    const { data, error } = await c
+      .from("profile_state")
+      .select("value")
+      .eq("key", key)
+      .eq("profile_id", profileId || NO_RESIDENT)
+      .maybeSingle();
     if (error) throw error;
     return data ? data.value : undefined;
   },
@@ -285,7 +300,7 @@ export const cloudDb = {
     const user = await currentUser();
     const { error } = await c.from("profile_state").upsert({
       user_id: user.id,
-      profile_id: profileId || null,
+      profile_id: profileId || NO_RESIDENT,
       key,
       value: value === undefined ? null : value,
       updated_at: new Date().toISOString(),
@@ -299,7 +314,7 @@ export const cloudDb = {
     const user = await currentUser();
     const { error } = await c.from("daily_completion").upsert({
       user_id: user.id,
-      profile_id: profileId || null,
+      profile_id: profileId || NO_RESIDENT,
       day,
     });
     if (error) throw error;

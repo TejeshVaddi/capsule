@@ -12,18 +12,18 @@
 // and nothing of what they actually said. Their words are for them, and for
 // whoever they choose to show them to.
 
-import { db } from "../data.js?v=baa848fcda";
-import { el, escapeHtml, guideHtml, toast, photoUrl } from "../ui.js?v=baa848fcda";
-import { icon } from "../icons.js?v=baa848fcda";
+import { db } from "../data.js?v=0298610a2a";
+import { el, escapeHtml, guideHtml, toast, photoUrl } from "../ui.js?v=0298610a2a";
+import { icon } from "../icons.js?v=0298610a2a";
 import {
   listProfiles, getProfile, saveProfile, deleteProfile,
   openProfile, firstNameOf, ageFrom, dateOfBirth, STAFF_ACCESS, staffAccessOf,
-} from "../profiles.js?v=baa848fcda";
-import { db as localDb, newId } from "../db.js?v=baa848fcda";
-import { getStreak, getDailyPlan } from "../daily.js?v=baa848fcda";
-import { currentRhythm } from "../rhythm.js?v=baa848fcda";
-import { generateTrendNotes } from "../charts.js?v=baa848fcda";
-import { TONE_WORDS } from "../meaning.js?v=baa848fcda";
+} from "../profiles.js?v=0298610a2a";
+import { db as localDb, newId } from "../db.js?v=0298610a2a";
+import { getStreak, getDailyPlan } from "../daily.js?v=0298610a2a";
+import { currentRhythm } from "../rhythm.js?v=0298610a2a";
+import { generateTrendNotes } from "../charts.js?v=0298610a2a";
+import { TONE_WORDS } from "../meaning.js?v=0298610a2a";
 
 /**
  * The streak and what is left today, for one resident. Every read says

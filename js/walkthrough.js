@@ -19,9 +19,9 @@
 // done, and it cannot drift out of step with the rest of the app. The
 // screen stays live underneath, because the point is that they do it.
 
-import { db } from "./data.js?v=baa848fcda";
-import { ICONS } from "./icons.js?v=baa848fcda";
-import { getDailyPlan } from "./daily.js?v=baa848fcda";
+import { db } from "./data.js?v=0298610a2a";
+import { ICONS } from "./icons.js?v=0298610a2a";
+import { getDailyPlan } from "./daily.js?v=0298610a2a";
 
 const SEEN_KEY = "walkthroughSeen";
 

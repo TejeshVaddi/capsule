@@ -4,9 +4,9 @@
 // visits, plus snippets and photos), and how their metrics moved compared with
 // the week before. Movement is reported in whichever direction it went.
 
-import { db } from "./data.js?v=baa848fcda";
-import { dateKey } from "./daily.js?v=baa848fcda";
-import { explain } from "./meaning.js?v=baa848fcda";
+import { db } from "./data.js?v=0298610a2a";
+import { dateKey } from "./daily.js?v=0298610a2a";
+import { explain } from "./meaning.js?v=0298610a2a";
 
 export function startOfWeek(d = new Date()) {
   const c = new Date(d);

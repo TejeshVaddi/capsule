@@ -1,16 +1,17 @@
-import { cloudConfigured } from "../config.js?v=baa848fcda";
-import { currentUser, sendSignInCode, verifySignInCode, signOut, getReminderPref, setReminderPref } from "../cloud.js?v=baa848fcda";
-import { refreshDataMode, localEntryCount, db } from "../data.js?v=baa848fcda";
-import { toast, escapeHtml, el, guideHtml, noteAbove, clearNoteAbove } from "../ui.js?v=baa848fcda";
-import { icon } from "../icons.js?v=baa848fcda";
-import { deleteCloudAccount, wipeLocalData, STEPS } from "../deletion.js?v=baa848fcda";
-import { startWalkthrough } from "../walkthrough.js?v=baa848fcda";
-import { getRhythmSetting, setRhythmSetting, rhythmFrom } from "../rhythm.js?v=baa848fcda";
-import { openPrivacyPolicy, POLICY_VERSION } from "../privacy.js?v=baa848fcda";
-import { openTerms, TERMS_VERSION } from "../terms.js?v=baa848fcda";
-import { getAccountType, setAccountType, isCentre, activeProfileId, getProfile, ageFrom, dateOfBirth } from "../profiles.js?v=baa848fcda";
-import { db as localDb } from "../db.js?v=baa848fcda";
-import { photoUrl } from "../ui.js?v=baa848fcda";
+import { cloudConfigured } from "../config.js?v=0298610a2a";
+import { currentUser, sendSignInCode, verifySignInCode, signOut, getReminderPref, setReminderPref } from "../cloud.js?v=0298610a2a";
+import { refreshDataMode, localEntryCount, db } from "../data.js?v=0298610a2a";
+import { toast, escapeHtml, el, guideHtml, noteAbove, clearNoteAbove } from "../ui.js?v=0298610a2a";
+import { icon } from "../icons.js?v=0298610a2a";
+import { deleteCloudAccount, wipeLocalData, STEPS } from "../deletion.js?v=0298610a2a";
+import { startWalkthrough, startGuidedSession } from "../walkthrough.js?v=0298610a2a";
+import { getDailyPlan } from "../daily.js?v=0298610a2a";
+import { getRhythmSetting, setRhythmSetting, rhythmFrom } from "../rhythm.js?v=0298610a2a";
+import { openPrivacyPolicy, POLICY_VERSION } from "../privacy.js?v=0298610a2a";
+import { openTerms, TERMS_VERSION } from "../terms.js?v=0298610a2a";
+import { getAccountType, setAccountType, isCentre, activeProfileId, getProfile, ageFrom, dateOfBirth } from "../profiles.js?v=0298610a2a";
+import { db as localDb } from "../db.js?v=0298610a2a";
+import { photoUrl } from "../ui.js?v=0298610a2a";
 
 export async function renderAccountView(root, { navigate }) {
   root.innerHTML = "";
@@ -250,12 +251,30 @@ function appendTourCard(root, navigate) {
   const card = el(`
     <div class="glass-card space-above">
       <h3>Show me around again</h3>
-      <p class="muted">A reminder of what Capsule is for and what a visit involves.</p>
+      <p class="muted">A reminder of what Capsule is for, and then today's visit done together, one step at a time. It opens by itself the very first time and never again, so this button is the way back to it.</p>
       <button class="btn btn-secondary" data-slot="tour">Start the tour</button>
     </div>
   `);
-  card.querySelector('[data-slot="tour"]').addEventListener("click", () => {
-    startWalkthrough();
+  const btn = card.querySelector('[data-slot="tour"]');
+  btn.addEventListener("click", async () => {
+    btn.disabled = true;
+    try {
+      // What Capsule is for, then the same walk through a real visit that
+      // the first run gets. Asking for it is not the same as never having
+      // seen it, so nothing here clears the "seen" mark: this is a replay,
+      // and the next launch must still open straight onto Home.
+      await startWalkthrough();
+      const plan = await getDailyPlan().catch(() => null);
+      const left = plan?.tasks?.some((t) => !t.done && (t.key !== "recall" || plan.recallAvailable));
+      if (!left) {
+        toast("Everything on today's list is already done, so there is nothing left to walk through. Tap this again tomorrow to be led through a visit.");
+        return;
+      }
+      await startGuidedSession({ navigate });
+      await navigate("home");
+    } finally {
+      btn.disabled = false;
+    }
   });
   root.appendChild(card);
 }

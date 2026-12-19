@@ -6,8 +6,8 @@
 // memory visit when there is one). When everything is done, the button goes
 // Home, which marks the finished day.
 
-import { getDailyPlan } from "./daily.js?v=baa848fcda";
-import { el, escapeHtml, guideHtml } from "./ui.js?v=baa848fcda";
+import { getDailyPlan } from "./daily.js?v=0298610a2a";
+import { el, escapeHtml, guideHtml } from "./ui.js?v=0298610a2a";
 
 // Activities is missing on purpose: how many there are follows the rhythm,
 // and the plan's own title already says the number.

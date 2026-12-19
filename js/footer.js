@@ -4,10 +4,10 @@
 // plain language, what Capsule actually does with a person's information,
 // so someone who never opens a policy still knows where they stand.
 
-import { openPrivacyPolicy } from "./privacy.js?v=baa848fcda";
-import { openTerms } from "./terms.js?v=baa848fcda";
-import { isCloudMode } from "./data.js?v=baa848fcda";
-import { LOGO_SVG } from "./icons.js?v=baa848fcda";
+import { openPrivacyPolicy } from "./privacy.js?v=0298610a2a";
+import { openTerms } from "./terms.js?v=0298610a2a";
+import { isCloudMode } from "./data.js?v=0298610a2a";
+import { LOGO_SVG } from "./icons.js?v=0298610a2a";
 
 export function renderFooter({ navigate, onDeleteData }) {
   const wrap = document.createElement("footer");

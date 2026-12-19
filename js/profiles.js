@@ -21,9 +21,9 @@
 // resident for the same reason. Keys about the device or the account, like
 // having read the disclaimer, stay shared.
 
-import { db as localDb, newId } from "./db.js?v=baa848fcda";
-import { cloudDb, getSession } from "./cloud.js?v=baa848fcda";
-import { cloudConfigured } from "./config.js?v=baa848fcda";
+import { db as localDb, newId } from "./db.js?v=0298610a2a";
+import { cloudDb, getSession } from "./cloud.js?v=0298610a2a";
+import { cloudConfigured } from "./config.js?v=0298610a2a";
 
 /**
  * Where the people live. Signed in, they belong to the account, so a centre

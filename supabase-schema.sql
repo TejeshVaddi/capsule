@@ -164,14 +164,27 @@ create index if not exists activity_user_profile on public.activity_log (user_id
 -- chosen today, whether the week has been shown. Kept here rather than only
 -- on the device so a resident's streak survives the centre picking up a
 -- different tablet. One row per person per key.
+--
+-- A primary key cannot contain a NULL: Postgres makes every column in one
+-- NOT NULL, whether or not it says so. Personal accounts have no resident,
+-- so writing profile_id as NULL here was rejected outright, which silently
+-- cost them every streak, rhythm and "already seen this" the cloud was
+-- supposed to keep. "The account holder themselves" is written as this
+-- fixed id instead. cloud.js sends it for a personal account; entries and
+-- activity_log are not affected, because there profile_id is an ordinary
+-- nullable column and NULL still means the account holder.
 create table if not exists public.profile_state (
   user_id uuid not null references auth.users (id) on delete cascade default auth.uid(),
-  profile_id uuid,
+  profile_id uuid not null default '00000000-0000-0000-0000-000000000000',
   key text not null,
   value jsonb,
   updated_at timestamptz not null default now(),
   primary key (user_id, profile_id, key)
 );
+
+-- For a database created before the line above said so.
+alter table public.profile_state
+  alter column profile_id set default '00000000-0000-0000-0000-000000000000';
 
 alter table public.profile_state enable row level security;
 
@@ -189,13 +202,19 @@ create policy "users manage own profile state"
 -- today. Asking for the absence of a row answers that; working it out from
 -- entries and activities would mean keeping a second copy of the rules in
 -- daily.js, server side, in SQL, where it would quietly drift.
+--
+-- profile_id carries the same fixed id for a personal account as
+-- profile_state does, and for the same reason: it is part of the key.
 create table if not exists public.daily_completion (
   user_id uuid not null references auth.users (id) on delete cascade default auth.uid(),
-  profile_id uuid,
+  profile_id uuid not null default '00000000-0000-0000-0000-000000000000',
   day date not null,
   completed_at timestamptz not null default now(),
   primary key (user_id, profile_id, day)
 );
+
+alter table public.daily_completion
+  alter column profile_id set default '00000000-0000-0000-0000-000000000000';
 
 alter table public.daily_completion enable row level security;
 

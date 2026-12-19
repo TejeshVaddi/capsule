@@ -15,7 +15,7 @@
 // changes at midnight. Ordering is influenced by detectSignals(), which
 // compares recent entries to earlier ones.
 
-import { db, newId } from "./data.js?v=baa848fcda";
+import { db, newId } from "./data.js?v=0298610a2a";
 import {
   NAMING_SETS,
   FLUENCY_CATEGORIES,
@@ -28,13 +28,13 @@ import {
   SWITCH_PAIRS,
   CHAIN_PROMPTS,
   pickFresh,
-} from "./activities-content.js?v=baa848fcda";
-import { daySeed, dateKey, REQUIRED_META } from "./daily.js?v=baa848fcda";
-import { detectSignals, scoreForSignals } from "./signals.js?v=baa848fcda";
-import { buildFocus, weightFor, mainAreaOf, slotOf, FOCUS_AREAS, NOTABLE_NEED } from "./focus.js?v=baa848fcda";
-import { currentRhythm } from "./rhythm.js?v=baa848fcda";
-import { currentDifficulty } from "./difficulty.js?v=baa848fcda";
-import { isDayEntry } from "./recall.js?v=baa848fcda";
+} from "./activities-content.js?v=0298610a2a";
+import { daySeed, dateKey, REQUIRED_META } from "./daily.js?v=0298610a2a";
+import { detectSignals, scoreForSignals } from "./signals.js?v=0298610a2a";
+import { buildFocus, weightFor, mainAreaOf, slotOf, FOCUS_AREAS, NOTABLE_NEED } from "./focus.js?v=0298610a2a";
+import { currentRhythm } from "./rhythm.js?v=0298610a2a";
+import { currentDifficulty } from "./difficulty.js?v=0298610a2a";
+import { isDayEntry } from "./recall.js?v=0298610a2a";
 
 // Nothing the person has done comes back within this many days. An activity
 // with nothing fresh left is not offered until something is.

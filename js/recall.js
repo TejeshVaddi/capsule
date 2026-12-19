@@ -1,11 +1,11 @@
-import { db } from "./data.js?v=baa848fcda";
-import { MUSIC_ERAS } from "./activities-content.js?v=baa848fcda";
-import { summarizeDay, bulletCountFor } from "./summary.js?v=baa848fcda";
+import { db } from "./data.js?v=0298610a2a";
+import { MUSIC_ERAS } from "./activities-content.js?v=0298610a2a";
+import { summarizeDay, bulletCountFor } from "./summary.js?v=0298610a2a";
 import {
   KIN, PLACE_WORDS, VAGUE, LEAD_IN, MOMENT_BREAK, TIME_WORDS, DANGLING, SOFTENERS, SIDE_CLAUSE,
   OPENERS, NEGATIVE, PIECE_BREAK, toSecondPerson, tidy, asNote, termsOf, subjectIfAlone,
   lastPersonIn, bare, stem, rarityAmong, weightOf,
-} from "./text.js?v=baa848fcda";
+} from "./text.js?v=0298610a2a";
 
 
 const MIN_AGE_DAYS = 2; // an entry must be at least this old before it can be resurfaced

@@ -9,16 +9,16 @@
 //  - A timed step ends on its own. It never also has a stop or skip button,
 //    so there is never a choice between waiting and pressing.
 
-import { db, newId } from "../data.js?v=baa848fcda";
-import { suggestActivities, logActivityCompletion } from "../activities.js?v=baa848fcda";
-import { analyzeText } from "../analysis.js?v=baa848fcda";
-import { SpeechInput, speechSupported } from "../speech.js?v=baa848fcda";
-import { INTERFERENCE_TASKS, MUSIC_PROMPTS, CHAIN_STEPS } from "../activities-content.js?v=baa848fcda";
-import { checkFluencyAnswer, FLUENCY_ONE, FLUENCY_EXAMPLE } from "../fluency-words.js?v=baa848fcda";
-import { toast, escapeHtml, el, createSpeechComposer, photoUrl, guideHtml, noteAbove, clearNoteAbove } from "../ui.js?v=baa848fcda";
-import { getDailyPlan } from "../daily.js?v=baa848fcda";
-import { nextStepBlock } from "../next-step.js?v=baa848fcda";
-import { icon, ICONS } from "../icons.js?v=baa848fcda";
+import { db, newId } from "../data.js?v=0298610a2a";
+import { suggestActivities, logActivityCompletion } from "../activities.js?v=0298610a2a";
+import { analyzeText } from "../analysis.js?v=0298610a2a";
+import { SpeechInput, speechSupported } from "../speech.js?v=0298610a2a";
+import { INTERFERENCE_TASKS, MUSIC_PROMPTS, CHAIN_STEPS } from "../activities-content.js?v=0298610a2a";
+import { checkFluencyAnswer, FLUENCY_ONE, FLUENCY_EXAMPLE } from "../fluency-words.js?v=0298610a2a";
+import { toast, escapeHtml, el, createSpeechComposer, photoUrl, guideHtml, noteAbove, clearNoteAbove } from "../ui.js?v=0298610a2a";
+import { getDailyPlan } from "../daily.js?v=0298610a2a";
+import { nextStepBlock } from "../next-step.js?v=0298610a2a";
+import { icon, ICONS } from "../icons.js?v=0298610a2a";
 
 export async function renderActivitiesView(root, { navigate } = {}) {
   root.innerHTML = "";

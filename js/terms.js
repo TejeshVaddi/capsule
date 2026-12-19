@@ -7,8 +7,8 @@
 //
 // House style: no em dashes in user-facing text.
 
-import { openLegalModal, sectionsToHTML } from "./legal.js?v=baa848fcda";
-import { CONTACT_EMAIL } from "./privacy.js?v=baa848fcda";
+import { openLegalModal, sectionsToHTML } from "./legal.js?v=0298610a2a";
+import { CONTACT_EMAIL } from "./privacy.js?v=0298610a2a";
 
 export const TERMS_VERSION = "2026-10-07";
 export const TERMS_UPDATED = "7 October 2026";

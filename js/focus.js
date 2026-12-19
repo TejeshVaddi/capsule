@@ -20,12 +20,12 @@
 // become too easy comes up less, and a kind not tried for a while gets a
 // turn. With no history yet, every kind gets an equal turn.
 
-import { windowSamples } from "./analysis.js?v=baa848fcda";
-import { topicsPer100Words } from "./summary.js?v=baa848fcda";
-import { comparableRecalls } from "./recall.js?v=baa848fcda";
-import { dateKey } from "./daily.js?v=baa848fcda";
-import { RHYTHMS } from "./rhythm.js?v=baa848fcda";
-import { DESCRIPTION_PROMPTS } from "./activities-content.js?v=baa848fcda";
+import { windowSamples } from "./analysis.js?v=0298610a2a";
+import { topicsPer100Words } from "./summary.js?v=0298610a2a";
+import { comparableRecalls } from "./recall.js?v=0298610a2a";
+import { dateKey } from "./daily.js?v=0298610a2a";
+import { RHYTHMS } from "./rhythm.js?v=0298610a2a";
+import { DESCRIPTION_PROMPTS } from "./activities-content.js?v=0298610a2a";
 
 /**
  * The areas an activity can give more practice in, and how well each kind
