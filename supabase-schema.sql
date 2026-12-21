@@ -225,3 +225,86 @@ create policy "users manage own completion"
   with check (auth.uid() = user_id);
 
 create index if not exists completion_user_day on public.daily_completion (user_id, day);
+
+-- How many people use Capsule, which is not the same as how many accounts
+-- exist.
+--
+-- An account is one email address. A care centre signs up once and may have
+-- forty residents behind that single email, each with their own journal,
+-- streak and activities. Counting auth.users would report that centre as
+-- one user, which is the thing this answers instead.
+--
+-- Which kind an account is lives on the device, not in the database (see
+-- accountType in js/profiles.js), so it is inferred here the only way the
+-- server can: an account holding at least one resident is a centre, and an
+-- account holding none is somebody journaling for themselves.
+--
+-- Read the columns as:
+--   accounts          email addresses signed up, centres counted once
+--   personal_accounts accounts with no residents behind them
+--   centre_accounts   accounts with at least one resident
+--   residents         people added by centres, across every centre
+--   people            personal_accounts + residents, the headline figure
+--   people_who_wrote  of those, how many have ever saved an entry
+--   people_active_30d how many saved one in the last 30 days
+--
+-- One caveat worth knowing before quoting the headline: a centre that has
+-- signed up but not yet added anybody looks identical to a personal
+-- account from here, so it counts as one person until its first resident.
+--
+-- Run it with:  select * from public.capsule_user_counts();
+drop function if exists public.capsule_user_counts();
+create function public.capsule_user_counts()
+returns table (
+  accounts bigint,
+  personal_accounts bigint,
+  centre_accounts bigint,
+  residents bigint,
+  people bigint,
+  people_who_wrote bigint,
+  people_active_30d bigint
+)
+language plpgsql
+security definer
+set search_path = public, auth, pg_temp
+as $$
+begin
+  return query
+  with centres as (
+    select distinct user_id from public.profiles
+  ),
+  solo as (
+    select u.id from auth.users u
+    where not exists (select 1 from centres c where c.user_id = u.id)
+  ),
+  -- One row per person who has ever written. A resident is their own
+  -- person; an entry carrying no profile_id belongs to the account holder.
+  -- The same pair shape makes both countable in one go.
+  wrote as (
+    select distinct user_id,
+           coalesce(profile_id, '00000000-0000-0000-0000-000000000000'::uuid) as who
+    from public.entries
+  ),
+  recent as (
+    select distinct user_id,
+           coalesce(profile_id, '00000000-0000-0000-0000-000000000000'::uuid) as who
+    from public.entries
+    where entries.date >= now() - interval '30 days'
+  )
+  select
+    (select count(*) from auth.users),
+    (select count(*) from solo),
+    (select count(*) from centres),
+    (select count(*) from public.profiles),
+    (select count(*) from solo) + (select count(*) from public.profiles),
+    (select count(*) from wrote),
+    (select count(*) from recent);
+end;
+$$;
+
+-- Counts of real people are not something a signed-in resident or a
+-- stranger with the anon key has any business reading, so nobody gets to
+-- call this over the API. The SQL editor runs as the owner and is
+-- unaffected, which is where it is meant to be run.
+revoke all on function public.capsule_user_counts() from public;
+revoke all on function public.capsule_user_counts() from anon, authenticated;
